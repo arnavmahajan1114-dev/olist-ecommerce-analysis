@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Olist delivery and sales dashboard</title>
+<meta name="claude:search" content="A data analyst dashboard on the Olist Brazilian e-commerce dataset. It shows sales trend, top product categories, late delivery rates by state and how delays affect review scores.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#eef3f1;--panel:#fff;--ink:#10302b;--mute:#52706a;--main:#0f766e;--bad:#c2255c;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1c1a;--panel:#142b27;--ink:#e6f2ef;--mute:#9bbab3;--main:#4fd1c0;--bad:#ff7aa8}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0c1c1a;--panel:#142b27;--ink:#e6f2ef;--mute:#9bbab3;--main:#4fd1c0;--bad:#ff7aa8}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Source Sans 3',sans-serif}
+main{max-width:1100px;margin:auto;padding:28px 18px}
+h1,h2,b{font-family:'Bricolage Grotesque',sans-serif}h1{font-size:clamp(1.8rem,4.5vw,3rem);line-height:1.1;margin:0 0 8px;max-width:22ch}h2{font-size:1.1rem;margin:0 0 10px}
+p{color:var(--mute);margin:0}
+.k{display:flex;flex-wrap:wrap;gap:18px 40px;margin:24px 0}.k b{display:block;font-size:1.7rem}.k span{color:var(--mute)}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}
+section{background:var(--panel);border-radius:10px;padding:18px;min-width:0}.w{grid-column:1/-1}.c{position:relative;height:290px}
+</style></head><body><main>
+<h1>__HEAD__</h1><p>Olist marketplace, Brazil: delivered orders, January 2017 to August 2018.</p>
+<div class="k">__KPI__</div>
+<div class="g">
+<section class="w"><h2>Average review score by delivery delay (out of 5)</h2><div class="c"><canvas id="delay"></canvas></div></section>
+<section class="w"><h2>Monthly product revenue (R$)</h2><div class="c"><canvas id="monthly"></canvas></div></section>
+<section><h2>Top 10 categories by revenue (R$)</h2><div class="c"><canvas id="category"></canvas></div></section>
+<section><h2>Highest late-delivery rates by state (%)</h2><div class="c"><canvas id="state"></canvas></div><p>States with at least 500 orders.</p></section>
+</div></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const D=__DATA__;let charts=[];
+function draw(){charts.forEach(c=>c.destroy());const s=getComputedStyle(document.documentElement),v=n=>s.getPropertyValue(n).trim();
+Chart.defaults.color=v('--mute');Chart.defaults.borderColor=v('--mute')+'33';
+charts=Object.keys(D).map(k=>new Chart(document.getElementById(k),{type:k=='monthly'?'line':'bar',
+data:{labels:D[k].map(r=>r.label),datasets:[{data:D[k].map(r=>r.value),borderColor:v('--main'),tension:.3,
+backgroundColor:k=='delay'?D[k].map((r,i)=>i?v('--bad'):v('--main')):k=='state'?v('--bad'):v('--main')}]},
+options:{maintainAspectRatio:false,indexAxis:k=='category'?'y':'x',plugins:{legend:{display:false}}}}))}
+draw();matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+</script></body></html>
