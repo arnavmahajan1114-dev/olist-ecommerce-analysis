@@ -1,5 +1,7 @@
 # Olist E-commerce: Delivery Delays and Customer Reviews
 
+**Live dashboard:** https://arnavmahajan1114-dev.github.io/olist-ecommerce-analysis/dashboard.html
+
 **Question:** How do sales look, and how does late delivery relate to customer ratings?
 
 **Tools:** Python, pandas, SQL (SQLite), Chart.js
